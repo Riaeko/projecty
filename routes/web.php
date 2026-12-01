@@ -11,6 +11,14 @@ use App\Http\Controllers\NilaiAkademikController;
 use App\Http\Controllers\PerpusPeminjamanController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\PerpusLaporanController;
+use App\Http\Controllers\KeamananController;
+use App\Http\Controllers\PerpusKeamananController;
+
+//route pertemuan latihan 19
+Route::prefix('lab-keamanan')->group(function () {
+Route::get('/', [KeamananController::class, 'index']);
+Route::post('/komentar', [KeamananController::class, 'simpanKomentar']);
+});
 
 //route pertemuan latihan 17
 Route::prefix('laporan')->group(function () {
@@ -51,6 +59,10 @@ Route::prefix('perpus')->group(function () {
     Route::get('/laporan', [PerpusLaporanController::class, 'index']);
     Route::get('/laporan/pdf', [PerpusLaporanController::class, 'exportPdf']);
     Route::get('/laporan/excel', [PerpusLaporanController::class, 'exportExcel']);
+
+    // Rute Audit Keamanan XSS & SQL Injection
+    Route::get('/audit-keamanan', [PerpusKeamananController::class, 'index']);
+    Route::post('/audit-keamanan/ulasan', [PerpusKeamananController::class, 'simpanUlasan']);
 
     // Rute Terproteksi (Wajib Login)
     Route::middleware('auth')->group(function () {
