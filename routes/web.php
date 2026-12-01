@@ -14,6 +14,10 @@ use App\Http\Controllers\PerpusLaporanController;
 use App\Http\Controllers\KeamananController;
 use App\Http\Controllers\PerpusKeamananController;
 
+Route::get('/', function () {
+    return view('welcome');
+});
+
 //route pertemuan latihan 19
 Route::prefix('lab-keamanan')->group(function () {
 Route::get('/', [KeamananController::class, 'index']);
@@ -114,9 +118,7 @@ Route::middleware(['auth'])->group(function () {
 
 // ini route pertemuan latihan 13
 
-Route::get('/', function () {
-    return view('welcome');
-});
+
 
 Route::prefix('matakuliah')->group(function () {
     Route::get('/', [MataKuliahController::class, 'index']);
